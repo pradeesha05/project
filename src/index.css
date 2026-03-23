@@ -1,0 +1,51 @@
+:root {
+  --primary-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --saas-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+  --saas-shadow-hover: 0 30px 60px -12px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes saas-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes saas-stagger-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes saas-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.saas-entrance {
+  animation: saas-fade-in-up 0.8s var(--primary-ease) forwards;
+}
+
+.saas-card-hover {
+  transition: all 0.4s var(--primary-ease);
+}
+
+.saas-card-hover:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--saas-shadow-hover) !important;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
